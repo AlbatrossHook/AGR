@@ -57,11 +57,13 @@
 
 ## 实机截图（免 Root · OPPO PGW110 / Android 16）
 
-| Android 14 应用抽屉 | Android 14 系统设置 | Ubuntu 24.04.5 LTS 桌面 | Release 关于页 |
-| :---: | :---: | :---: | :---: |
-| <img src="assets/screenshots/android-guest.png" width="200" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="200" alt="Android 14 Settings" /> | <img src="assets/screenshots/linux-desktop.png" width="200" alt="Ubuntu 24.04.5 LTS Desktop" /> | <img src="assets/screenshots/about-release.png" width="200" alt="AGR Release About Page" /> |
+| Android 14 应用抽屉 | Android 14 系统设置 | LineageOS 24.0 (Android 17) | Ubuntu 24.04.5 LTS 桌面 | Release 关于页 |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/android-guest.png" width="165" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="165" alt="Android 14 Settings" /> | <img src="assets/screenshots/lineageos-guest.png" width="165" alt="LineageOS 24.0 (Android 17) About" /> | <img src="assets/screenshots/linux-desktop.png" width="165" alt="Ubuntu 24.04.5 LTS Desktop" /> | <img src="assets/screenshots/about-release.png" width="165" alt="AGR Release About Page" /> |
 
-> 全部截图均为免 Root 真机实时抓取（含 `UMK` 有界进程池 `25/32` 与 `HostBox` 运行态 Ubuntu 24.04 桌面及终端输出）。高清演示视频见 [Releases 页面](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20)。
+> 全部截图均为免 Root 真机实时抓取（涵盖 `UMK` 运行态 AOSP 14、`HostBox` 运行态 LineageOS 24.0 / Android 17 与 Ubuntu 24.04 桌面及终端；IMEI/MAC 等标识均已隐藏，仅显示虚拟 NAT 地址 `10.0.2.15`）。高清演示视频见 [Releases 页面](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20)。
+>
+> *说明：截图仅展示用户自备合法开源镜像的兼容性测试结果。AGR 与 AOSP / LineageOS / Ubuntu / Debian / Alpine / Arch Linux 及相关设备厂商无官方隶属或背书关系，亦不分发任何操作系统镜像。*
 
 ## 已实测兼容设备（参考）
 

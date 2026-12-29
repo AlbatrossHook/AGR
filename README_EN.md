@@ -57,11 +57,13 @@
 
 ## Screenshots (No Root · OPPO PGW110 / Android 16)
 
-| Android 14 App Drawer | Android 14 Settings | Ubuntu 24.04.5 LTS Desktop | Release About Page |
-| :---: | :---: | :---: | :---: |
-| <img src="assets/screenshots/android-guest.png" width="200" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="200" alt="Android 14 Settings" /> | <img src="assets/screenshots/linux-desktop.png" width="200" alt="Ubuntu 24.04.5 LTS Desktop" /> | <img src="assets/screenshots/about-release.png" width="200" alt="AGR Release About Page" /> |
+| Android 14 App Drawer | Android 14 Settings | LineageOS 24.0 (Android 17) | Ubuntu 24.04.5 LTS Desktop | Release About Page |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/android-guest.png" width="165" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="165" alt="Android 14 Settings" /> | <img src="assets/screenshots/lineageos-guest.png" width="165" alt="LineageOS 24.0 (Android 17) About" /> | <img src="assets/screenshots/linux-desktop.png" width="165" alt="Ubuntu 24.04.5 LTS Desktop" /> | <img src="assets/screenshots/about-release.png" width="165" alt="AGR Release About Page" /> |
 
-> Captured live on a non-rooted Android 16 device (showing `UMK` bounded pool `25/32` and `HostBox` Ubuntu 24.04 desktop + terminal). See the HD demo video on the [Releases page](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20).
+> Captured live on a non-rooted Android 16 device (covering `UMK` AOSP 14, `HostBox` LineageOS 24.0 / Android 17, and Ubuntu 24.04 desktop + terminal; IMEI/MAC remain hidden, showing only virtual NAT IP `10.0.2.15`). See the HD demo video on the [Releases page](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20).
+>
+> *Disclaimer: Screenshots demonstrate compatibility with user-supplied open-source OS images only. AGR is not affiliated with or endorsed by AOSP, LineageOS, Ubuntu, Debian, Alpine, Arch Linux, or any device manufacturer, and does not distribute OS images.*
 
 ## Verified Device Matrix (Reference)
 
