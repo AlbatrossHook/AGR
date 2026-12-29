@@ -66,4 +66,4 @@ Android 12+ Phantom Process Killer and aggressive OEM battery savers may termina
 
 1. Copy the AGR version from the About page (e.g. `v0.11.0-m20`).
 2. Optionally export a diagnostics bundle (serial number / IMEI are excluded by default; review before sharing).
-3. Submit an issue via [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues) or email `1109162935@qq.com`.
+3. Submit an issue via [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues), join [Tencent QQ Channel【AGR沙箱】](https://pd.qq.com/s/gem484qp3m?b=9), or email `1109162935@qq.com`.

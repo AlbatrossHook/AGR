@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "FAQ / 常见问题"
+    url: https://github.com/AlbatrossHook/AGR/blob/main/FAQ.md
+    about: "Check installation, GSI import, background keep-alive, and troubleshooting first. / 提交问题前请先查阅常见问题。"
+  - name: "腾讯频道【AGR沙箱】 / Community Channel"
+    url: https://pd.qq.com/s/gem484qp3m?b=9
+    about: "Join the AGR community channel for Q&A and usage discussions. / 加入腾讯频道参与交流与答疑。"

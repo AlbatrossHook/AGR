@@ -66,4 +66,4 @@ Android 12+ 的 Phantom Process Killer（虚幻进程限制）以及部分厂商
 
 1. 打开 App「关于」页记录版本号（如 `v0.11.0-m20`）。
 2. 如需日志，使用 App 内一键导出诊断包功能（默认不包含序列号/IMEI，分享前请自行检查敏感信息）。
-3. 前往 [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues) 选择 Bug 模板提交，或联系 `1109162935@qq.com`。
+3. 前往 [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues) 选择 Bug 模板提交，也可在 [腾讯频道【AGR沙箱】](https://pd.qq.com/s/gem484qp3m?b=9) 交流或联系 `1109162935@qq.com`。

@@ -1,0 +1,19 @@
+name: Verify Release Repo Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check publish_apk.sh syntax
+        run: bash -n scripts/publish_apk.sh
+
+      - name: Run hygiene, metadata, checksums, and link checks
+        run: bash scripts/publish_apk.sh --check-only

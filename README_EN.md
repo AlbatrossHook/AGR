@@ -9,11 +9,24 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/github/v/release/AlbatrossHook/AGR?include_prereleases&label=Release&color=2563EB" alt="Release" />
+  <img src="https://img.shields.io/github/downloads/AlbatrossHook/AGR/total?label=Downloads&color=0EA5E9" alt="Downloads" />
+  <img src="https://img.shields.io/badge/Android-10%2B%20(API%2029–35)-3DDC84?logo=android&logoColor=white" alt="Android 10+" />
+  <img src="https://img.shields.io/badge/ABI-arm64--v8a%20%7C%2016KB-1E3A8A" alt="arm64-v8a 16KB" />
+  <img src="https://img.shields.io/badge/Root-Not%20Required-10B981" alt="No Root" />
+</p>
+
+<p align="center">
   <a href="README.md">简体中文</a> ·
   <a href="https://github.com/AlbatrossHook/AGR/releases">Download Releases</a> ·
   <a href="releases/v0.11.0-m20.md">v0.11.0-m20 Notes</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="FAQ_EN.md">FAQ</a>
+  <a href="FAQ_EN.md">FAQ</a> ·
+  <a href="https://pd.qq.com/s/gem484qp3m?b=9">Community (QQ Channel)</a>
+</p>
+
+<p align="center">
+  <img src="assets/demo.gif" width="760" alt="AGR Demo Showcase" />
 </p>
 
 ---
@@ -42,6 +55,14 @@
 - **Peripherals, Nested ADB & Diagnostics**
   - On-demand bidirectional audio, camera, sensors, clipboard, shared folders, nested ADB, and one-tap sanitized diagnostics bundle export.
 
+## Screenshots (No Root · OPPO PGW110 / Android 16)
+
+| Android 14 App Drawer | Android 14 Settings | Ubuntu 24.04.5 LTS Desktop | Release About Page |
+| :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/android-guest.png" width="200" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="200" alt="Android 14 Settings" /> | <img src="assets/screenshots/linux-desktop.png" width="200" alt="Ubuntu 24.04.5 LTS Desktop" /> | <img src="assets/screenshots/about-release.png" width="200" alt="AGR Release About Page" /> |
+
+> Captured live on a non-rooted Android 16 device (showing `UMK` bounded pool `25/32` and `HostBox` Ubuntu 24.04 desktop + terminal). See the HD demo video on the [Releases page](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20).
+
 ## Verified Device Matrix (Reference)
 
 Representative non-rooted Android devices tested with standard AOSP 14 GSI:
@@ -64,6 +85,8 @@ Representative non-rooted Android devices tested with standard AOSP 14 GSI:
 | ABI | `arm64-v8a` (16 KB page-aligned) |
 | Requirements | Android 10 (API 29) or higher, target API 35 |
 | Download | [`AGR-v0.11.0-m20-arm64-v8a.apk`](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20) |
+| File SHA-256 | `5fb004fb6086b02064b5cc3e3e8e6a1f99bde7bf4097e0fb757760de4169c415` |
+| Signing Cert SHA-256 | `8a51afba4d2325bb4705bdc3b2ec4e4bf719567b165211a2463a903996ba3f61` |
 | Metadata | [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt) · [`releases/latest.json`](releases/latest.json) |
 
 > Always verify the `SHA-256` checksum after downloading to ensure integrity and authenticity.
@@ -78,7 +101,7 @@ Representative non-rooted Android devices tested with standard AOSP 14 GSI:
 
 ```bash
 adb push AGR-v0.11.0-m20-arm64-v8a.apk /data/local/tmp/agr.apk
-adb shell "pm install -r -g /data/local/tmp/agr.apk && rm -f /data/local/tmp/agr.apk"
+adb shell "chmod 0644 /data/local/tmp/agr.apk && pm install -r -g /data/local/tmp/agr.apk && rm -f /data/local/tmp/agr.apk"
 ```
 
 ### Verify SHA-256
@@ -95,7 +118,29 @@ sha256sum AGR-v0.11.0-m20-arm64-v8a.apk
 Get-FileHash .\AGR-v0.11.0-m20-arm64-v8a.apk -Algorithm SHA256
 ```
 
-Confirm the output matches [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt).
+Confirm the output matches [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt). To verify the official signing certificate:
+
+```bash
+apksigner verify --print-certs AGR-v0.11.0-m20-arm64-v8a.apk
+```
+
+Expected `SHA-256 digest`: `8a51afba4d2325bb4705bdc3b2ec4e4bf719567b165211a2463a903996ba3f61`.
+
+## Known Limitations & Roadmap
+
+### Current Limitations
+- Public Release APKs currently target `arm64-v8a` only (16 KB page-aligned); `x86_64` APKs are not published yet.
+- No copyrighted `system.img` or commercial ROMs are bundled; bring your own legal images or download Linux rootfs from public mirrors.
+- Android 12+ and some OEM ROMs may require battery exemptions or disabling child-process limits for reliable background execution.
+
+### Roadmap
+- Expand compatibility across Android 10–17 GSIs and Linux distributions (Ubuntu / Debian / Alpine / Arch).
+- Evaluate publishing `x86_64` builds, OEM keep-alive guides, and in-app update checks powered by `releases/latest.json`.
+
+## Community
+
+- **Tencent QQ Channel (腾讯频道【AGR沙箱】)**: [Join here](https://pd.qq.com/s/gem484qp3m?b=9)
+- **GitHub Issues**: [Bug reports & feature requests](https://github.com/AlbatrossHook/AGR/issues)
 
 ## Quick Start
 
@@ -110,4 +155,5 @@ See [FAQ_EN.md](FAQ_EN.md) for troubleshooting and common questions.
 - **Distribution Terms**: AGR binaries are provided under the [User Agreement (EN)](legal/USER_AGREEMENT_EN.txt) / [用户协议（中文）](legal/USER_AGREEMENT_ZH.txt).
 - **Privacy**: Local-first design with zero ad/analytics SDKs; see [Privacy Policy (EN)](legal/PRIVACY_POLICY_EN.txt) / [隐私政策（中文）](legal/PRIVACY_POLICY_ZH.txt).
 - **Open-Source Notices**: Bundled third-party open-source components are governed by their respective licenses listed in [THIRD_PARTY_NOTICES.txt](legal/THIRD_PARTY_NOTICES.txt).
-- **Contact & Feedback**: Open an issue on [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues) or email `1109162935@qq.com`.
+- **Security Policy**: See [SECURITY.md](SECURITY.md) (do not disclose vulnerabilities in public issues).
+- **Contact & Feedback**: Open an issue on [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues), join the [QQ Channel](https://pd.qq.com/s/gem484qp3m?b=9), or email `1109162935@qq.com`.

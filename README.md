@@ -9,11 +9,24 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/github/v/release/AlbatrossHook/AGR?include_prereleases&label=Release&color=2563EB" alt="Release" />
+  <img src="https://img.shields.io/github/downloads/AlbatrossHook/AGR/total?label=Downloads&color=0EA5E9" alt="Downloads" />
+  <img src="https://img.shields.io/badge/Android-10%2B%20(API%2029–35)-3DDC84?logo=android&logoColor=white" alt="Android 10+" />
+  <img src="https://img.shields.io/badge/ABI-arm64--v8a%20%7C%2016KB-1E3A8A" alt="arm64-v8a 16KB" />
+  <img src="https://img.shields.io/badge/Root-Not%20Required-10B981" alt="No Root" />
+</p>
+
+<p align="center">
   <a href="README_EN.md">English</a> ·
   <a href="https://github.com/AlbatrossHook/AGR/releases">下载 Releases</a> ·
   <a href="releases/v0.11.0-m20.md">v0.11.0-m20 发布说明</a> ·
   <a href="CHANGELOG.md">更新日志</a> ·
-  <a href="FAQ.md">常见问题</a>
+  <a href="FAQ.md">常见问题</a> ·
+  <a href="https://pd.qq.com/s/gem484qp3m?b=9">腾讯频道【AGR沙箱】</a>
+</p>
+
+<p align="center">
+  <img src="assets/demo.gif" width="760" alt="AGR Demo Showcase" />
 </p>
 
 ---
@@ -42,6 +55,14 @@
 - **外设桥接、嵌套 ADB 与一键诊断**
   - 按需支持双向音频、相机、传感器、剪贴板、共享目录、嵌套 ADB 与脱敏诊断包导出。
 
+## 实机截图（免 Root · OPPO PGW110 / Android 16）
+
+| Android 14 应用抽屉 | Android 14 系统设置 | Ubuntu 24.04.5 LTS 桌面 | Release 关于页 |
+| :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/android-guest.png" width="200" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="200" alt="Android 14 Settings" /> | <img src="assets/screenshots/linux-desktop.png" width="200" alt="Ubuntu 24.04.5 LTS Desktop" /> | <img src="assets/screenshots/about-release.png" width="200" alt="AGR Release About Page" /> |
+
+> 全部截图均为免 Root 真机实时抓取（含 `UMK` 有界进程池 `25/32` 与 `HostBox` 运行态 Ubuntu 24.04 桌面及终端输出）。高清演示视频见 [Releases 页面](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20)。
+
 ## 已实测兼容设备（参考）
 
 以下为当前已实测通过的代表性 Android 真机（免 Root 宿主运行标准 AOSP 14 GSI）：
@@ -64,6 +85,8 @@
 | 支持架构 | `arm64-v8a`（16KB 页对齐） |
 | 最低系统要求 | Android 10（API 29）及以上，目标 API 35 |
 | 下载文件 | [`AGR-v0.11.0-m20-arm64-v8a.apk`](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20) |
+| 文件 SHA-256 | `5fb004fb6086b02064b5cc3e3e8e6a1f99bde7bf4097e0fb757760de4169c415` |
+| 签名证书 SHA-256 | `8a51afba4d2325bb4705bdc3b2ec4e4bf719567b165211a2463a903996ba3f61` |
 | 校验清单 | [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt) · [`releases/latest.json`](releases/latest.json) |
 
 > 发布前或下载后请务必核对 `SHA-256` 校验值，确保安装包来自官方 Release 且未被篡改。
@@ -78,7 +101,7 @@
 
 ```bash
 adb push AGR-v0.11.0-m20-arm64-v8a.apk /data/local/tmp/agr.apk
-adb shell "pm install -r -g /data/local/tmp/agr.apk && rm -f /data/local/tmp/agr.apk"
+adb shell "chmod 0644 /data/local/tmp/agr.apk && pm install -r -g /data/local/tmp/agr.apk && rm -f /data/local/tmp/agr.apk"
 ```
 
 ### 校验 SHA-256
@@ -95,7 +118,29 @@ sha256sum AGR-v0.11.0-m20-arm64-v8a.apk
 Get-FileHash .\AGR-v0.11.0-m20-arm64-v8a.apk -Algorithm SHA256
 ```
 
-与 [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt) 中的哈希值完全一致即表明文件完整。
+与 [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt) 中的哈希值完全一致即表明文件完整。如需核验官方签名未被篡改：
+
+```bash
+apksigner verify --print-certs AGR-v0.11.0-m20-arm64-v8a.apk
+```
+
+确认输出中的 `SHA-256 digest` 为 `8a51afba4d2325bb4705bdc3b2ec4e4bf719567b165211a2463a903996ba3f61`。
+
+## 已知限制与路线图
+
+### 当前已知限制
+- 公开 Release APK 目前仅包含 `arm64-v8a`（16 KB 页对齐），暂未提供 `x86_64` 包。
+- 安装包不包含任何 `system.img` / 商业 ROM，需要用户自行导入合法镜像或从公共镜像源下载 Linux rootfs。
+- Android 12+ 设备与部分厂商 ROM 需在系统设置中放开电池优化或子进程限制以获得最佳后台保活表现。
+
+### 后续规划
+- 持续提升更多 Android 10–17 GSI 与 Linux 发行版（Ubuntu / Debian / Alpine / Arch）兼容覆盖。
+- 评估补充 `x86_64` 架构包、分厂商后台保活图文指引及应用内基于 `releases/latest.json` 的更新检测。
+
+## 交流社区
+
+- **腾讯频道【AGR沙箱】**：[点击加入](https://pd.qq.com/s/gem484qp3m?b=9)（使用交流、镜像与经验分享、问题答疑）
+- **GitHub Issues**：[提交 Bug / 功能建议](https://github.com/AlbatrossHook/AGR/issues)
 
 ## 快速上手
 
@@ -110,4 +155,5 @@ Get-FileHash .\AGR-v0.11.0-m20-arm64-v8a.apk -Algorithm SHA256
 - **二进制分发协议**：AGR 客户端按 [用户协议（中文）](legal/USER_AGREEMENT_ZH.txt) / [User Agreement (EN)](legal/USER_AGREEMENT_EN.txt) 分发与使用。
 - **隐私政策**：坚持本地优先、零广告追踪，详见 [隐私政策（中文）](legal/PRIVACY_POLICY_ZH.txt) / [Privacy Policy (EN)](legal/PRIVACY_POLICY_EN.txt)。
 - **第三方开源组件**：AGR 基于并集成多项第三方开源组件，许可证全文见 [THIRD_PARTY_NOTICES.txt](legal/THIRD_PARTY_NOTICES.txt)。
-- **联系与反馈**：请通过 [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues) 提交问题/建议，或发送邮件至 `1109162935@qq.com`。
+- **安全漏洞报告**：详见 [SECURITY.md](SECURITY.md)（请勿在公开 Issue 中披露漏洞细节）。
+- **联系与反馈**：请通过 [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues)、[腾讯频道【AGR沙箱】](https://pd.qq.com/s/gem484qp3m?b=9) 联系，或发送邮件至 `1109162935@qq.com`。
