@@ -1,0 +1,33 @@
+# Compiled Android / binary artifacts (distribute via GitHub Releases assets)
+*.apk
+*.aab
+*.so
+*.img
+*.img.xz
+*.img.gz
+*.erofs
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.zip
+
+# Signing keys and local secrets
+*.jks
+*.keystore
+*.properties
+*.pem
+*.key
+
+# Local release staging & outputs
+staging/
+dist/
+build/
+
+# Logs and OS/editor files
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,71 @@
+AGR User Agreement / Terms of Service
+Effective & Updated: 2026-12-26
+Scope: AGR (Any Guest Runtime) Android app and bundled shared Web Console
+Developer Contact: 1109162935@qq.com
+Repository: https://github.com/AlbatrossHook/AGR
+
+Welcome to AGR. Please read these terms carefully before tapping "Agree &
+Continue" or using the software. If you do not agree to any term below, tap
+"Disagree & Exit" and discontinue use.
+
+1. Purpose & License Scope
+- AGR is a rootless virtualization runtime designed for development, learning,
+  compatibility testing, and local container workflows using user-supplied
+  Android GSI/ROM and Linux environments.
+- Subject to these terms, you are granted permission to install and use AGR on
+  devices you own or are authorized to administer.
+
+2. No Bundled Copyrighted System Images
+- AGR does NOT bundle copyrighted Android system.img files, commercial ROMs, or
+  proprietary third-party operating system images.
+- All guest images, APKs, .deb packages, certificates, and container images are
+  imported by you or downloaded directly from third-party sources. You are
+  solely responsible for ensuring you have the right to obtain and run them and
+  for complying with their respective licenses.
+
+3. Acceptable Use & Restrictions
+You agree to use AGR only in compliance with applicable laws and NOT to use it for:
+- Illegal activity, security threats, fraud, unauthorized access, malware
+  distribution, automated abuse/spam, game cheating, or circumventing
+  third-party platform security controls;
+- Infringing intellectual property, trademarks, privacy rights, or license terms;
+- Distributing tampered builds impersonating official releases or containing
+  malicious code.
+
+4. Open-Source Components
+- AGR builds upon third-party open-source components under Apache-2.0, MIT,
+  BSD-3-Clause, and related licenses (see THIRD_PARTY_NOTICES.txt under
+  About -> Open-Source Licenses).
+- Each open-source component remains governed by its own license. In the event
+  of a conflict regarding that component, the upstream open-source license controls.
+
+5. Risks of Advanced & Developer Features
+- Virtualization involves local storage, networking, GPU drivers, snapshots,
+  and debugging interfaces. Misconfiguration, incompatible guest images, host OS
+  process limits, or low disk space may cause guest crashes or data loss.
+- Back up important data regularly. When enabling LAN Web Console, Wireless
+  Cast, or debugging ports, use a trusted network and enable authentication.
+- Certain restricted developer capabilities in Release builds may be gated by
+  license policy. Features marked unavailable are not promised for delivery.
+
+6. Third-Party Sources & Links
+- AGR may provide links or download entries for upstream open-source projects,
+  repositories, or public mirrors. Their availability, integrity, and content
+  are the responsibility of their respective operators.
+
+7. Disclaimer of Warranties & Limitation of Liability
+- To the maximum extent permitted by applicable law, AGR is provided "AS IS" and
+  "AS AVAILABLE", without warranties of any kind, express or implied, including
+  merchantability, fitness for a particular purpose, or uninterrupted operation.
+- The developer shall not be liable for any direct, indirect, incidental, or
+  consequential damages (including data loss, account restrictions, or downtime)
+  arising from user-supplied images/apps, violations of these terms, or misuse.
+
+8. Changes & Termination
+- These terms may be updated as the software or compliance requirements evolve.
+  Material updates will trigger a renewed consent prompt on launch.
+- Your permission to use AGR terminates if you breach these terms. You may stop
+  using AGR at any time by uninstalling it.
+
+9. Contact
+For questions, infringement notices, or compliance inquiries: 1109162935@qq.com

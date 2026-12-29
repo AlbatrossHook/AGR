@@ -1,0 +1,25 @@
+{
+  "product": "AGR",
+  "full_name": "Any Guest Runtime",
+  "channel": "milestone",
+  "tag": "v0.11.0-m20",
+  "version_name": "0.11.0-m20",
+  "version_code": 110020,
+  "package_name": "qing.agr.runtime",
+  "published_at": "2026-12-29",
+  "min_android_sdk": 29,
+  "min_android_version": "10",
+  "target_android_sdk": 35,
+  "release_page_url": "https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20",
+  "assets": [
+    {
+      "name": "AGR-v0.11.0-m20-arm64-v8a.apk",
+      "abi": "arm64-v8a",
+      "size_bytes": 29915912,
+      "sha256": "5fb004fb6086b02064b5cc3e3e8e6a1f99bde7bf4097e0fb757760de4169c415",
+      "download_url": "https://github.com/AlbatrossHook/AGR/releases/download/v0.11.0-m20/AGR-v0.11.0-m20-arm64-v8a.apk"
+    }
+  ],
+  "notes_file": "releases/v0.11.0-m20.md",
+  "checksums_file": "releases/SHA256SUMS.txt"
+}

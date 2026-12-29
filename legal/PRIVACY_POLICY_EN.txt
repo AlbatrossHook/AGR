@@ -1,0 +1,103 @@
+AGR Privacy Policy
+Effective & Updated: 2026-12-26
+Scope: AGR (Any Guest Runtime) Android app and bundled shared Web Console
+Developer Contact: 1109162935@qq.com
+Repository: https://github.com/AlbatrossHook/AGR
+
+This Privacy Policy explains how AGR handles, stores, and protects information
+when you use the software. AGR follows a local-first, data-minimization, and
+zero-ad-tracking design. Please read this policy carefully before using AGR.
+
+1. What We Do NOT Collect or Upload
+- AGR contains NO third-party advertising SDKs, analytics SDKs, crash-reporting
+  SDKs, or push-notification SDKs.
+- AGR has NO cloud account system and does NOT upload your VM images, files,
+  photos, audio/video, contacts, clipboard contents, logs, or personal identity
+  information to developer-owned servers.
+- All VM data remains stored locally inside your device's private app storage
+  (or a shared folder that you explicitly select).
+
+2. Data Processed Locally & Optional Permissions Summary
+All items below are processed strictly on-device only when you actively enable
+the corresponding feature. None are uploaded to developer servers or shared
+with third parties:
+
+  (1) Device Identifiers (Settings.Secure.ANDROID_ID, Widevine MediaDrm Unique ID)
+      - Purpose: Used locally in Release builds only to verify offline device
+        license status and, if you choose, generate an encrypted request code
+        (AGRR1.*) that you may manually copy and send to obtain a key.
+      - Timing: Never read before you accept this policy on first launch.
+
+  (2) Camera & Microphone (CAMERA / RECORD_AUDIO)
+      - Purpose: Requested on demand only when a VM's camera or microphone mode
+        is set to Host passthrough. Data is routed locally to that VM only.
+
+  (3) Location, Wi-Fi & Bluetooth (ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION /
+      NEARBY_WIFI_DEVICES / BLUETOOTH_SCAN / BLUETOOTH_CONNECT /
+      FOREGROUND_SERVICE_LOCATION)
+      - Purpose: Requested on demand only when GPS, Wi-Fi, cellular, or Bluetooth
+        peripheral passthrough is set to Host mode. Used locally only.
+
+  (4) Phone State (READ_PHONE_STATE)
+      - Purpose: Requested on demand only for optional Host cellular passthrough.
+
+  (5) Activity Recognition (ACTIVITY_RECOGNITION)
+      - Purpose: Requested on demand only for optional step/activity sensor forwarding.
+
+  (6) Storage & File Access (SAF / MANAGE_EXTERNAL_STORAGE / legacy storage)
+      - Purpose: Importing local OS images, packages (.apk/.deb), certificates,
+        snapshots, exporting diagnostics, and mounting user-selected shared folders.
+
+  (7) Installed Applications List (QUERY_ALL_PACKAGES)
+      - Purpose: Read locally only when you open the "Import Host App" picker.
+        AGR does not scan in the background or upload installed app lists.
+
+  (8) Notifications, Overlay & Battery Optimization (POST_NOTIFICATIONS /
+      SYSTEM_ALERT_WINDOW / REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+      - Purpose: Foreground VM service status, guest notification mirroring,
+        optional floating VM windows, and background-kill guidance.
+
+  (9) Clipboard
+      - Purpose: Synced locally between host and guest only when you tap sync/copy
+        or enable clipboard bridging.
+
+  (10) Diagnostics & Logs
+      - Purpose: Exported locally only when you manually tap "Export Diagnostics".
+        Including serial number or IMEI is optional and OFF by default. You
+        decide whether and where to share any exported file.
+
+3. Online Downloads & Third-Party Servers
+- When you actively use online image catalogs, Linux distro provisioning,
+  package managers (apt/apk/pacman), or OCI/Docker image pulls, your device
+  connects directly to official upstream sources or mirrors you choose (such as
+  Google dl.google.com, Ubuntu, Debian, Alpine, Arch Linux, TUNA, USTC, Aliyun,
+  or a custom URL you enter).
+- Those third-party servers may log standard connection metadata (IP address,
+  User-Agent, requested URL) under their own privacy policies.
+
+4. LAN Web Console & Wireless Cast
+- When you explicitly enable LAN access for the Web Console or Wireless Cast,
+  AGR listens on your local network.
+- Keep LAN access disabled on untrusted networks and enable token authentication
+  to prevent unauthorized access from other devices on the same LAN.
+
+5. Guest Operating Systems & Third-Party Apps
+- Any Android GSI/ROM, Linux distribution, APK, .deb, or container image that
+  you import and run inside AGR operates as an isolated guest environment. Its
+  privacy practices and network behavior are governed by its own publisher.
+
+6. Storage, Security & Deletion
+- All configs, snapshots, logs, and images are stored locally on your device.
+- Delete data anytime by removing a VM/snapshot/log inside AGR, clearing app
+  data in Android Settings, or uninstalling AGR.
+- If you previously emailed the developer with a license request or diagnostics
+  bundle, contact 1109162935@qq.com to request deletion of those emails.
+
+7. Children's Privacy
+- AGR is intended for developers and adult technical users. We do not knowingly
+  collect personal information from children.
+
+8. Policy Updates & Contact
+- If material changes are made to this policy, the consent version will be
+  incremented and AGR will ask for your consent again on launch.
+- Questions, feedback, or deletion requests: 1109162935@qq.com
