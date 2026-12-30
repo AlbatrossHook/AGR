@@ -16,12 +16,12 @@
 请同时下载 Release 页面的 `.apk` 和 `.apk.sha256`（或参考 [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt)）：
 
 ```bash
-sha256sum -c AGR-v0.11.0-m20-arm64-v8a.apk.sha256
+sha256sum -c AGR-v0.11.0-m21-arm64-v8a.apk.sha256
 ```
 
 Windows PowerShell：
 ```powershell
-Get-FileHash .\AGR-v0.11.0-m20-arm64-v8a.apk -Algorithm SHA256
+Get-FileHash .\AGR-v0.11.0-m21-arm64-v8a.apk -Algorithm SHA256
 ```
 
 若哈希值不一致，请勿安装并重新从官方 [Releases 页面](https://github.com/AlbatrossHook/AGR/releases) 下载。
@@ -64,6 +64,6 @@ Android 12+ 的 Phantom Process Killer（虚幻进程限制）以及部分厂商
 
 ### 9. 如何反馈问题？
 
-1. 打开 App「关于」页记录版本号（如 `v0.11.0-m20`）。
+1. 打开 App「关于」页记录版本号（如 `v0.11.0-m21`）。
 2. 如需日志，使用 App 内一键导出诊断包功能（默认不包含序列号/IMEI，分享前请自行检查敏感信息）。
 3. 前往 [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues) 选择 Bug 模板提交，也可在 [腾讯频道【AGR沙箱】](https://pd.qq.com/s/gem484qp3m?b=9) 交流或联系 `1109162935@qq.com`。

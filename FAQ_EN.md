@@ -16,12 +16,12 @@
 Download both the `.apk` and `.apk.sha256` from the [Releases page](https://github.com/AlbatrossHook/AGR/releases) (or check [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt)):
 
 ```bash
-sha256sum -c AGR-v0.11.0-m20-arm64-v8a.apk.sha256
+sha256sum -c AGR-v0.11.0-m21-arm64-v8a.apk.sha256
 ```
 
 Windows PowerShell:
 ```powershell
-Get-FileHash .\AGR-v0.11.0-m20-arm64-v8a.apk -Algorithm SHA256
+Get-FileHash .\AGR-v0.11.0-m21-arm64-v8a.apk -Algorithm SHA256
 ```
 
 Do not install if the checksum does not match.
@@ -64,6 +64,6 @@ Android 12+ Phantom Process Killer and aggressive OEM battery savers may termina
 
 ### 9. How do I report a bug?
 
-1. Copy the AGR version from the About page (e.g. `v0.11.0-m20`).
+1. Copy the AGR version from the About page (e.g. `v0.11.0-m21`).
 2. Optionally export a diagnostics bundle (serial number / IMEI are excluded by default; review before sharing).
 3. Submit an issue via [GitHub Issues](https://github.com/AlbatrossHook/AGR/issues), join [Tencent QQ Channel【AGR沙箱】](https://pd.qq.com/s/gem484qp3m?b=9), or email `1109162935@qq.com`.

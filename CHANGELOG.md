@@ -4,6 +4,30 @@
 
 ---
 
+## [v0.11.0-m21] - 2026-12-30
+
+### 中文
+
+#### 修复与兼容性
+- **Linux VirGL Electron 文本渲染修复**：启用 `VIRGL_USE_INTEGER=1` 与 `MESA_GL_VERSION_OVERRIDE=3.2COMPAT`（同步更新 `legal/THIRD_PARTY_NOTICES.txt`），`TRAE CN` 与 `ZCode 4.2.1` 在默认 `virgl` 硬件加速下即可清晰显示文字，无需 `--disable-gpu`。
+- **Linux 默认 DPI 与桌面修复**：默认 DPI 调整为 `96` 并同步渲染缩放配置，修复 `XFCE4` 顶栏时钟换行裁切（改为单行 `%m-%d %H:%M`）与 `Xwayland` 就绪探测。
+- **「关于」页安全区适配**：补充 `systemBars` + `displayCutout` 顶部安全区边距，避免标题栏与宿主状态栏重叠。
+- **Linux 系统调用与发行版修复**：HostBox 补充 `/proc/sys/fs/inotify/*` 只读回退并停止 Linux `AF_NETLINK` `bind()` 错误降级；修复 `tar` 时间保留与 Arch Linux `pacman` 初始化流程。
+- **Android 12（API 31）与音频/图形稳定性**：对齐 API 31–32 Wi-Fi / Connectivity / Audio 接口并支持非 S16 PCM；修复渲染冷连接竞态与全黑合成覆盖、解耦呈现锁、优化投屏/DLNA 预热与音画同步，并加强客机环境一致性与非 root 文件/属性只读隔离。
+
+---
+
+### English
+
+#### Fixed & Improved
+- **Linux VirGL Electron Text Rendering**: Enabled `VIRGL_USE_INTEGER=1` and `MESA_GL_VERSION_OVERRIDE=3.2COMPAT` (with updated `legal/THIRD_PARTY_NOTICES.txt`), fixing blank Electron text for `TRAE CN` and `ZCode 4.2.1` under default `virgl` hardware acceleration without `--disable-gpu`.
+- **Linux Default DPI & Desktop Polish**: Lowered default DPI to `96` with synced scaling, switched the `XFCE4` panel clock to single-line `%m-%d %H:%M`, and fixed `Xwayland` readiness probing.
+- **About Screen Safe-Area Insets**: Added `systemBars` + `displayCutout` insets so the About header clears the host status bar.
+- **Linux Syscall & Distro Fixes**: Added HostBox read-only `/proc/sys/fs/inotify/*` fallbacks, stopped downgrading Linux `AF_NETLINK` `bind()`, preserved `tar` timestamps, and hardened Arch Linux `pacman` provisioning.
+- **API 31, Audio & Graphics Stability**: Aligned API 31–32 Wi-Fi / Connectivity / Audio parcels with non-S16 PCM support; fixed presenter cold-connect races and black-frame overwrites, decoupled present locks, improved DLNA/cast A/V sync & prewarm, and tightened guest environment consistency and non-root VFS/property guards.
+
+---
+
 ## [v0.11.0-m20] - 2026-12-29
 
 ### 中文

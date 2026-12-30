@@ -19,7 +19,7 @@
 <p align="center">
   <a href="README_EN.md">English</a> ·
   <a href="https://github.com/AlbatrossHook/AGR/releases">下载 Releases</a> ·
-  <a href="releases/v0.11.0-m20.md">v0.11.0-m20 发布说明</a> ·
+  <a href="releases/v0.11.0-m21.md">v0.11.0-m21 发布说明</a> ·
   <a href="CHANGELOG.md">更新日志</a> ·
   <a href="FAQ.md">常见问题</a> ·
   <a href="https://pd.qq.com/s/gem484qp3m?b=9">腾讯频道【AGR沙箱】</a>
@@ -55,15 +55,33 @@
 - **外设桥接、嵌套 ADB 与一键诊断**
   - 按需支持双向音频、相机、传感器、剪贴板、共享目录、嵌套 ADB 与脱敏诊断包导出。
 
-## 实机截图（免 Root · OPPO PGW110 / Android 16）
+## 实机截图（免 Root 真机实测）
 
-| Android 14 应用抽屉 | Android 14 系统设置 | LineageOS 24.0 (Android 17) | Ubuntu 24.04.5 LTS 桌面 | Release 关于页 |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="assets/screenshots/android-guest.png" width="165" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="165" alt="Android 14 Settings" /> | <img src="assets/screenshots/lineageos-guest.png" width="165" alt="LineageOS 24.0 (Android 17) About" /> | <img src="assets/screenshots/linux-desktop.png" width="165" alt="Ubuntu 24.04.5 LTS Desktop" /> | <img src="assets/screenshots/about-release.png" width="165" alt="AGR Release About Page" /> |
+### Android 宿主与客机（OPPO PGW110 / Android 16）
 
-> 全部截图均为免 Root 真机实时抓取（涵盖 `UMK` 运行态 AOSP 14、`HostBox` 运行态 LineageOS 24.0 / Android 17 与 Ubuntu 24.04 桌面及终端；IMEI/MAC 等标识均已隐藏，仅显示虚拟 NAT 地址 `10.0.2.15`）。高清演示视频见 [Releases 页面](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20)。
+| Android 14 应用抽屉 | Android 14 系统设置 | LineageOS 24.0 (Android 17) | Release 关于页 |
+| :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/android-guest.png" width="195" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="195" alt="Android 14 Settings" /> | <img src="assets/screenshots/lineageos-guest.png" width="195" alt="LineageOS 24.0 (Android 17) About" /> | <img src="assets/screenshots/about-release.png" width="195" alt="AGR Release About Page" /> |
+
+### Linux 桌面第三方 AI 应用（OPPO PJT110 / Android 15 · Ubuntu 24.04 ARM64）
+
+| TRAE CN (`1.107.1` · arm64 `.deb`) | ZCode (`4.2.1` · arm64 AppImage) |
+| :---: | :---: |
+| <img src="assets/screenshots/linux-trae.png" width="420" alt="TRAE CN on Ubuntu 24.04 ARM64" /> | <img src="assets/screenshots/linux-zcode.png" width="420" alt="ZCode 4.2.1 on Ubuntu 24.04 ARM64" /> |
+
+### Linux 终端 AI 编程工具（Xiaomi 2312DRAABC / Android 15 · Ubuntu 24.04 ARM64）
+
+| OpenAI Codex CLI (`0.180.0`) | Pi Coding Agent (`1.12.0`) | Claude Code (`2.1.358`) |
+| :---: | :---: | :---: |
+| <img src="assets/screenshots/linux-codex.png" width="280" alt="OpenAI Codex CLI on Ubuntu 24.04 ARM64" /> | <img src="assets/screenshots/linux-pi.png" width="280" alt="Pi Coding Agent on Ubuntu 24.04 ARM64" /> | <img src="assets/screenshots/linux-claude.png" width="280" alt="Claude Code on Ubuntu 24.04 ARM64" /> |
+
+> **实测兼容性备注**：
+> - **GUI Electron 应用**：`TRAE CN` 与 `ZCode 4.2.1` 在 `1280×720 @ 96 DPI`（`HostBox` Ubuntu 24.04 ARM64）下动态库完整（含 `xdg-utils`/`libnss3`/`libgbm1`/`libasound2`；AppImage 无 FUSE 可 `--appimage-extract` 解包），**默认 `virgl` 硬件加速**（`VIRGL_USE_INTEGER=1` + `MESA_GL_VERSION_OVERRIDE=3.2COMPAT`）下仅需 `--no-sandbox --disable-dev-shm-usage --force-device-scale-factor=1` 即可清晰渲染文本与 UI（`v0.11.0-m21` 已修复早期 `--disable-gpu` 规避项，且默认 Linux DPI 已下调至 `96`、顶栏时钟为单行显示）。
+> - **CLI AI 工具**：基于原生 ARM64 Node.js `v22.20.0` 安装 `@openai/codex`、`@earendil-works/pi-coding-agent`、`@anthropic-ai/claude-code` 均一次安装成功并零报错启动 TUI（`Claude Code` 界面正常渲染，图中 `403` 为网络区域限制返回，非运行时错误）。
 >
-> *说明：截图仅展示用户自备合法开源镜像的兼容性测试结果。AGR 与 AOSP / LineageOS / Ubuntu / Debian / Alpine / Arch Linux 及相关设备厂商无官方隶属或背书关系，亦不分发任何操作系统镜像。*
+> 全部截图均为免 Root 真机实时抓取（IMEI/MAC 等标识均已隐藏，仅显示虚拟 NAT 地址 `10.0.2.15`；Linux GUI 与 CLI 截图直接采自客机帧缓冲，无宿主界面叠加）。高清演示视频见 [Releases 页面](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m21)。
+>
+> *说明：截图仅展示用户自备合法软件/开源镜像的兼容性测试结果。AGR 与 AOSP / LineageOS / Ubuntu / Debian / Alpine / Arch Linux、TRAE、ZCode、OpenAI、Pi、Anthropic 及相关设备厂商无官方隶属或背书关系，亦不分发任何操作系统镜像或第三方应用包。*
 
 ## 已实测兼容设备（参考）
 
@@ -82,12 +100,12 @@
 
 | 项目 | 值 |
 | :--- | :--- |
-| 版本号 | `v0.11.0-m20`（`versionCode: 110020`） |
+| 版本号 | `v0.11.0-m21`（`versionCode: 110021`） |
 | 包名 | `qing.agr.runtime` |
 | 支持架构 | `arm64-v8a`（16KB 页对齐） |
 | 最低系统要求 | Android 10（API 29）及以上，目标 API 35 |
-| 下载文件 | [`AGR-v0.11.0-m20-arm64-v8a.apk`](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20) |
-| 文件 SHA-256 | `5fb004fb6086b02064b5cc3e3e8e6a1f99bde7bf4097e0fb757760de4169c415` |
+| 下载文件 | [`AGR-v0.11.0-m21-arm64-v8a.apk`](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m21) |
+| 文件 SHA-256 | `5190ee061a21f3764281c3753fd9fac7d1ab2ef6dd0f43eeb5fba535681b2534` |
 | 签名证书 SHA-256 | `8a51afba4d2325bb4705bdc3b2ec4e4bf719567b165211a2463a903996ba3f61` |
 | 校验清单 | [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt) · [`releases/latest.json`](releases/latest.json) |
 
@@ -95,14 +113,14 @@
 
 ### 方式一：手机直接安装
 
-1. 打开 [Releases 页面](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20)，下载 `AGR-v0.11.0-m20-arm64-v8a.apk` 与 `AGR-v0.11.0-m20-arm64-v8a.apk.sha256`。
+1. 打开 [Releases 页面](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m21)，下载 `AGR-v0.11.0-m21-arm64-v8a.apk` 与 `AGR-v0.11.0-m21-arm64-v8a.apk.sha256`。
 2. 核对校验值后点击 APK 安装（首次需允许浏览器/文件管理器安装未知来源应用）。
 3. 启动 **AGR**，阅读并同意《用户协议》与《隐私政策》后即可导入 GSI 或创建 Linux 环境。
 
 ### 方式二：通过 `adb` 静默覆盖安装
 
 ```bash
-adb push AGR-v0.11.0-m20-arm64-v8a.apk /data/local/tmp/agr.apk
+adb push AGR-v0.11.0-m21-arm64-v8a.apk /data/local/tmp/agr.apk
 adb shell "chmod 0644 /data/local/tmp/agr.apk && pm install -r -g /data/local/tmp/agr.apk && rm -f /data/local/tmp/agr.apk"
 ```
 
@@ -110,20 +128,20 @@ adb shell "chmod 0644 /data/local/tmp/agr.apk && pm install -r -g /data/local/tm
 
 **Linux / macOS：**
 ```bash
-sha256sum -c AGR-v0.11.0-m20-arm64-v8a.apk.sha256
+sha256sum -c AGR-v0.11.0-m21-arm64-v8a.apk.sha256
 # 或手动比对：
-sha256sum AGR-v0.11.0-m20-arm64-v8a.apk
+sha256sum AGR-v0.11.0-m21-arm64-v8a.apk
 ```
 
 **Windows PowerShell：**
 ```powershell
-Get-FileHash .\AGR-v0.11.0-m20-arm64-v8a.apk -Algorithm SHA256
+Get-FileHash .\AGR-v0.11.0-m21-arm64-v8a.apk -Algorithm SHA256
 ```
 
 与 [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt) 中的哈希值完全一致即表明文件完整。如需核验官方签名未被篡改：
 
 ```bash
-apksigner verify --print-certs AGR-v0.11.0-m20-arm64-v8a.apk
+apksigner verify --print-certs AGR-v0.11.0-m21-arm64-v8a.apk
 ```
 
 确认输出中的 `SHA-256 digest` 为 `8a51afba4d2325bb4705bdc3b2ec4e4bf719567b165211a2463a903996ba3f61`。

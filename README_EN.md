@@ -19,7 +19,7 @@
 <p align="center">
   <a href="README.md">简体中文</a> ·
   <a href="https://github.com/AlbatrossHook/AGR/releases">Download Releases</a> ·
-  <a href="releases/v0.11.0-m20.md">v0.11.0-m20 Notes</a> ·
+  <a href="releases/v0.11.0-m21.md">v0.11.0-m21 Notes</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="FAQ_EN.md">FAQ</a> ·
   <a href="https://pd.qq.com/s/gem484qp3m?b=9">Community (QQ Channel)</a>
@@ -55,15 +55,33 @@
 - **Peripherals, Nested ADB & Diagnostics**
   - On-demand bidirectional audio, camera, sensors, clipboard, shared folders, nested ADB, and one-tap sanitized diagnostics bundle export.
 
-## Screenshots (No Root · OPPO PGW110 / Android 16)
+## Screenshots (Real Non-Rooted Devices)
 
-| Android 14 App Drawer | Android 14 Settings | LineageOS 24.0 (Android 17) | Ubuntu 24.04.5 LTS Desktop | Release About Page |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="assets/screenshots/android-guest.png" width="165" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="165" alt="Android 14 Settings" /> | <img src="assets/screenshots/lineageos-guest.png" width="165" alt="LineageOS 24.0 (Android 17) About" /> | <img src="assets/screenshots/linux-desktop.png" width="165" alt="Ubuntu 24.04.5 LTS Desktop" /> | <img src="assets/screenshots/about-release.png" width="165" alt="AGR Release About Page" /> |
+### Android Host & Guests (OPPO PGW110 / Android 16)
 
-> Captured live on a non-rooted Android 16 device (covering `UMK` AOSP 14, `HostBox` LineageOS 24.0 / Android 17, and Ubuntu 24.04 desktop + terminal; IMEI/MAC remain hidden, showing only virtual NAT IP `10.0.2.15`). See the HD demo video on the [Releases page](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20).
+| Android 14 App Drawer | Android 14 Settings | LineageOS 24.0 (Android 17) | Release About Page |
+| :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/android-guest.png" width="195" alt="Android 14 App Drawer" /> | <img src="assets/screenshots/android-settings.png" width="195" alt="Android 14 Settings" /> | <img src="assets/screenshots/lineageos-guest.png" width="195" alt="LineageOS 24.0 (Android 17) About" /> | <img src="assets/screenshots/about-release.png" width="195" alt="AGR Release About Page" /> |
+
+### Linux Desktop AI Apps (OPPO PJT110 / Android 15 · Ubuntu 24.04 ARM64)
+
+| TRAE CN (`1.107.1` · arm64 `.deb`) | ZCode (`4.2.1` · arm64 AppImage) |
+| :---: | :---: |
+| <img src="assets/screenshots/linux-trae.png" width="420" alt="TRAE CN on Ubuntu 24.04 ARM64" /> | <img src="assets/screenshots/linux-zcode.png" width="420" alt="ZCode 4.2.1 on Ubuntu 24.04 ARM64" /> |
+
+### Linux CLI AI Coding Agents (Xiaomi 2312DRAABC / Android 15 · Ubuntu 24.04 ARM64)
+
+| OpenAI Codex CLI (`0.180.0`) | Pi Coding Agent (`1.12.0`) | Claude Code (`2.1.358`) |
+| :---: | :---: | :---: |
+| <img src="assets/screenshots/linux-codex.png" width="280" alt="OpenAI Codex CLI on Ubuntu 24.04 ARM64" /> | <img src="assets/screenshots/linux-pi.png" width="280" alt="Pi Coding Agent on Ubuntu 24.04 ARM64" /> | <img src="assets/screenshots/linux-claude.png" width="280" alt="Claude Code on Ubuntu 24.04 ARM64" /> |
+
+> **Compatibility notes**:
+> - **GUI Electron apps**: Both `TRAE CN` and `ZCode 4.2.1` run cleanly on `1280×720 @ 96 DPI` (`HostBox` Ubuntu 24.04 ARM64) with all shared libraries satisfied (`xdg-utils`, `libnss3`, `libgbm1`, `libasound2`; AppImage extracted via `--appimage-extract` without FUSE). Under **default `virgl` hardware acceleration** (`VIRGL_USE_INTEGER=1` + `MESA_GL_VERSION_OVERRIDE=3.2COMPAT`), crisp text renders with only `--no-sandbox --disable-dev-shm-usage --force-device-scale-factor=1` (`v0.11.0-m21` fixes the prior `--disable-gpu` workaround, lowers default Linux DPI to `96`, and displays a single-line panel clock).
+> - **CLI AI agents**: Installed via native ARM64 Node.js `v22.20.0` (`@openai/codex`, `@earendil-works/pi-coding-agent`, `@anthropic-ai/claude-code`) with zero install or runtime stderr errors; all three launch full TUIs (`Claude Code`'s HTTP `403` reflects regional API access restriction, not a runtime issue).
 >
-> *Disclaimer: Screenshots demonstrate compatibility with user-supplied open-source OS images only. AGR is not affiliated with or endorsed by AOSP, LineageOS, Ubuntu, Debian, Alpine, Arch Linux, or any device manufacturer, and does not distribute OS images.*
+> Captured live on non-rooted devices (IMEI/MAC remain hidden, showing only virtual NAT IP `10.0.2.15`; Linux GUI & CLI screenshots captured directly from the guest framebuffer with zero host overlays). See the HD demo video on the [Releases page](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m21).
+>
+> *Disclaimer: Screenshots demonstrate compatibility with user-supplied images and apps only. AGR is not affiliated with or endorsed by AOSP, LineageOS, Ubuntu, Debian, Alpine, Arch Linux, TRAE, ZCode, OpenAI, Pi, Anthropic, or any device manufacturer, and does not distribute OS images or third-party app binaries.*
 
 ## Verified Device Matrix (Reference)
 
@@ -82,12 +100,12 @@ Representative non-rooted Android devices tested with standard AOSP 14 GSI:
 
 | Field | Value |
 | :--- | :--- |
-| Version | `v0.11.0-m20` (`versionCode: 110020`) |
+| Version | `v0.11.0-m21` (`versionCode: 110021`) |
 | Package Name | `qing.agr.runtime` |
 | ABI | `arm64-v8a` (16 KB page-aligned) |
 | Requirements | Android 10 (API 29) or higher, target API 35 |
-| Download | [`AGR-v0.11.0-m20-arm64-v8a.apk`](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20) |
-| File SHA-256 | `5fb004fb6086b02064b5cc3e3e8e6a1f99bde7bf4097e0fb757760de4169c415` |
+| Download | [`AGR-v0.11.0-m21-arm64-v8a.apk`](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m21) |
+| File SHA-256 | `5190ee061a21f3764281c3753fd9fac7d1ab2ef6dd0f43eeb5fba535681b2534` |
 | Signing Cert SHA-256 | `8a51afba4d2325bb4705bdc3b2ec4e4bf719567b165211a2463a903996ba3f61` |
 | Metadata | [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt) · [`releases/latest.json`](releases/latest.json) |
 
@@ -95,14 +113,14 @@ Representative non-rooted Android devices tested with standard AOSP 14 GSI:
 
 ### Option 1: Install Directly on Phone
 
-1. Open the [v0.11.0-m20 Release page](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m20) and download `AGR-v0.11.0-m20-arm64-v8a.apk` plus `AGR-v0.11.0-m20-arm64-v8a.apk.sha256`.
+1. Open the [v0.11.0-m21 Release page](https://github.com/AlbatrossHook/AGR/releases/tag/v0.11.0-m21) and download `AGR-v0.11.0-m21-arm64-v8a.apk` plus `AGR-v0.11.0-m21-arm64-v8a.apk.sha256`.
 2. Verify the checksum, then tap the APK to install (allow installs from your browser/file manager if prompted).
 3. Launch **AGR**, review and accept the User Agreement & Privacy Policy, then import a GSI or provision a Linux VM.
 
 ### Option 2: Install via `adb`
 
 ```bash
-adb push AGR-v0.11.0-m20-arm64-v8a.apk /data/local/tmp/agr.apk
+adb push AGR-v0.11.0-m21-arm64-v8a.apk /data/local/tmp/agr.apk
 adb shell "chmod 0644 /data/local/tmp/agr.apk && pm install -r -g /data/local/tmp/agr.apk && rm -f /data/local/tmp/agr.apk"
 ```
 
@@ -110,20 +128,20 @@ adb shell "chmod 0644 /data/local/tmp/agr.apk && pm install -r -g /data/local/tm
 
 **Linux / macOS:**
 ```bash
-sha256sum -c AGR-v0.11.0-m20-arm64-v8a.apk.sha256
+sha256sum -c AGR-v0.11.0-m21-arm64-v8a.apk.sha256
 # or manually:
-sha256sum AGR-v0.11.0-m20-arm64-v8a.apk
+sha256sum AGR-v0.11.0-m21-arm64-v8a.apk
 ```
 
 **Windows PowerShell:**
 ```powershell
-Get-FileHash .\AGR-v0.11.0-m20-arm64-v8a.apk -Algorithm SHA256
+Get-FileHash .\AGR-v0.11.0-m21-arm64-v8a.apk -Algorithm SHA256
 ```
 
 Confirm the output matches [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt). To verify the official signing certificate:
 
 ```bash
-apksigner verify --print-certs AGR-v0.11.0-m20-arm64-v8a.apk
+apksigner verify --print-certs AGR-v0.11.0-m21-arm64-v8a.apk
 ```
 
 Expected `SHA-256 digest`: `8a51afba4d2325bb4705bdc3b2ec4e4bf719567b165211a2463a903996ba3f61`.

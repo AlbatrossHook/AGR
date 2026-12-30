@@ -1069,12 +1069,14 @@ Status:  Statically linked into the optional VirGL server binary
          (libagr_virgl_server.so / virgl_test_server) built by
          scripts/build_virgl_server.sh.
 Modification Notice:
-  scripts/build_virgl_server.sh applies 3 patches to virglrenderer 1.1.1:
+  scripts/build_virgl_server.sh applies 4 patches to virglrenderer 1.1.1:
   (1) meson.build / src/vrend_winsys.c: allow surfaceless EGL without libgbm;
   (2) src/vrend_renderer.c: disable GL_EXT_blend_func_extended on GLES and
       fix GLES multi-output frag location binding;
   (3) vtest/vtest_renderer.c: keep vtest client socket alive on non-fatal
-      GL command errors.
+      GL command errors;
+  (4) src/vrend_renderer.c: enable integer vertex/shader handling on non-ARM
+      GLES 3+ GPUs (e.g. Qualcomm Adreno) and honor VIRGL_USE_INTEGER=0.
 ========================================================================
 
 virglrenderer is under MIT license and derived from mesa in many parts.
